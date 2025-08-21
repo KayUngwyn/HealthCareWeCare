@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmony Health - Complete Healthcare Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #3175c9;
+            --primary-light: #e9f1fa;
+            --secondary: #4bb543;
+            --dark: #1a2e4d;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+        }
+        .hero-bg {
+                background-image: url('pexels-zeoxs-11661531.jpg');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                height: 95vh;  
+                width: 100%;
+                animation: fadeZoomIn 3s ease forwards;
+                opacity: 0;
+       }
+       @keyframes fadeZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+   
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            background-color: var(--primary-light);
+        }
+        .testimonial-card {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .mobile-menu {
+            transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+     <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center">
+              </a>
+
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="font-medium text-[var(--primary)]">Home</a>
+                <a href="#services" class="font-medium hover:text-[var(--primary)]">Services</a>
+                <a href="#doctors" class="font-medium hover:text-[var(--primary)]">Doctors</a>
+                <a href="#testimonials" class="font-medium hover:text-[var(--primary)]">Testimonials</a>
+                <a href="#contact" class="font-medium hover:text-[var(--primary)]">Contact</a>
+            </nav>
+
+            <button class="md:hidden" id="menuToggle">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+         <div id="mobileMenu" class="mobile-menu hidden md:hidden absolute top-full left-0 w-full bg-white shadow-md py-4 px-4">
+            <div class="flex flex-col space-y-4">
+                <a href="index.html" class="font-medium text-[var(--primary)]">Home</a>
+                <a href="#services" class="font-medium">Services</a>
+                <a href="#doctors" class="font-medium">Doctors</a>
+                <a href="#testimonials" class="font-medium">Testimonials</a>
+                <a href="#contact" class="font-medium">Contact</a>
+                <a href="#" class="mt-4 inline-block bg-[var(--primary)] text-white px-4 py-2 rounded-md text-center">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+     <section class="hero-bg py-20 md:py-28">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-[var(--dark)] mb-4">Your Trusted Healthcare Partner</h1>
+                <p class="text-lg md:text-xl text-gray-600 mb-8">Compassionate care, advanced technology, and personalized treatment for your health and wellness needs.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="bg-[var(--primary)] hover:bg-blue-700 text-white px-6 py-3 rounded-md font-medium transition duration-300">Book Appointment</a>
+                    <a href="#services" class="bg-white hover:bg-gray-100 text-[var(--dark)] px-6 py-3 rounded-md font-medium border border-gray-200 transition duration-300">Our Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="bg-[var(--primary-light)] py-12">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="p-4">
+        <div class="text-3xl font-bold text-[var(--primary)] mb-2 countup" data-target="20">0</div>
+        <div class="text-gray-600">Years Experience</div>
+      </div>
+      <div class="p-4">
+        <div class="text-3xl font-bold text-[var(--primary)] mb-2 countup" data-target="50">0</div>
+        <div class="text-gray-600">Specialized Doctors</div>
+      </div>
+      <div class="p-4">
+        <div class="text-3xl font-bold text-[var(--primary)] mb-2 countup" data-target="15000">0</div>
+        <div class="text-gray-600">Happy Patients</div>
+      </div>
+      <div class="p-4">
+        <div class="text-3xl font-bold text-[var(--primary)] mb-2 countup" data-target="24">0</div>
+        <div class="text-gray-600">Emergency Care</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+     <section id="services" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--dark)] mb-4">Our Healthcare Services</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Comprehensive medical services to meet all your healthcare needs with advanced technology and compassionate care.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                    <div class="p-6">
+                        <div class="service-icon w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-[var(--dark)] mb-2">Diagnostic Services</h3>
+                        <p class="text-gray-600">Advanced imaging and laboratory testing for accurate diagnosis and treatment planning.</p>
+                    </div>
+                </div>
+
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                    <div class="p-6">
+                        <div class="service-icon w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-[var(--dark)] mb-2">Preventive Care</h3>
+                        <p class="text-gray-600">Routine check-ups, vaccinations, and screenings to maintain optimal health and prevent illness.</p>
+                    </div>
+                </div>
+
+                 <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition duration-300">
+                    <div class="p-6">
+                        <div class="service-icon w-16 h-16 rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[var(--primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-[var(--dark)] mb-2">Specialized Treatment</h3>
+                        <p class="text-gray-600">Expert care for complex conditions with multidisciplinary approach.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-8 lg:mb-0 lg:pr-12">
+                    <img src="pexels-shvetsa-4225880.jpg" alt="Smiling diverse medical team in hospital with modern equipment" class="rounded-lg shadow-md w-full h-auto" />
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-[var(--dark)] mb-6">Why Choose Harmony Health?</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[var(--secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-lg font-medium text-[var(--dark)]">Expert Medical Professionals</h3>
+                                <p class="text-gray-600 mt-1">Our team consists of board-certified physicians and specialists dedicated to your care.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[var(--secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-lg font-medium text-[var(--dark)]">Patient-Centered Approach</h3>
+                                <p class="text-gray-600 mt-1">We prioritize your comfort and understanding throughout your healthcare journey.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[var(--secondary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-lg font-medium text-[var(--dark)]">Advanced Technology</h3>
+                                <p class="text-gray-600 mt-1">State-of-the-art facilities with the latest medical equipment for accurate diagnosis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section id="doctors" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--dark)] mb-4">Meet Our Doctors</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our team of specialists is dedicated to providing you with the highest quality care.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                 <div class="doctor-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7497a90a-1755-4c05-bd8c-d49b53e6f3a6.png" alt="Dr. Sarah Johnson, Cardiologist smiling in white coat with stethoscope" class="w-full h-64 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-[var(--dark)]">Dr. Sarah Johnson</h3>
+                        <p class="text-[var(--primary)] mb-2">Cardiologist</p>
+                        <p class="text-gray-600 text-sm">Board-certified cardiologist with 15 years of experience in cardiac care.</p>
+                    </div>
+                </div>
+
+                 <div class="doctor-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2102d342-99a8-475a-b116-7ea680570fa9.png" alt="Dr. Michael Chen, Neurologist examining brain scan results" class="w-full h-64 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-[var(--dark)]">Dr. Michael Chen</h3>
+                        <p class="text-[var(--primary)] mb-2">Neurologist</p>
+                        <p class="text-gray-600 text-sm">Specializes in treating complex neurological disorders and conditions.</p>
+                    </div>
+                </div>
+
+                 <div class="doctor-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e34c5d39-e8b8-4380-96e4-09fa707cd5da.png" alt="Dr. Priya Patel, Pediatrician holding teddy bear in colorful clinic" class="w-full h-64 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-[var(--dark)]">Dr. Priya Patel</h3>
+                        <p class="text-[var(--primary)] mb-2">Pediatrician</p>
+                        <p class="text-gray-600 text-sm">Dedicated to children's health from infancy through adolescence.</p>
+                    </div>
+                </div>
+
+                 <div class="doctor-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bfea71d7-bf11-43ed-a033-e2e6f8f0d297.png" alt="Dr. James Wilson, Orthopedic Surgeon demonstrating knee model" class="w-full h-64 object-cover" />
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-[var(--dark)]">Dr. James Wilson</h3>
+                        <p class="text-[var(--primary)] mb-2">Orthopedic Surgeon</p>
+                        <p class="text-gray-600 text-sm">Expert in joint replacement and sports medicine procedures.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section id="testimonials" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[var(--dark)] mb-4">Patient Testimonials</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">What our patients say about their experience with Harmony Health.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                 <div class="testimonial-card bg-white p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8b62041c-c49d-4e70-ad56-1c127fa2ee8f.png" alt="Robert Garcia, middle-aged man smiling in casual attire" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-medium">Robert Garcia</h4>
+                            <div class="flex mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The care I received from Dr. Johnson was exceptional. She took time to explain everything and made me feel at ease throughout my treatment."</p>
+                </div>
+
+                 <div class="testimonial-card bg-white p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/77ce220f-9fb0-4392-a60a-198db4bdd7fd.png" alt="Amanda Lee, young woman smiling with glasses and professional attire" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-medium">Amanda Lee</h4>
+                            <div class="flex mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"I've been bringing my children here for years. The pediatric team is wonderful - they're patient, knowledgeable, and really care about their patients."</p>
+                </div>
+
+                    <div class="testimonial-card bg-white p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/77ce220f-9fb0-4392-a60a-198db4bdd7fd.png" alt="Amanda Lee, young woman smiling with glasses and professional attire" class="w-full h-full object-cover" />
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-medium">Amanda Lee</h4>
+                            <div class="flex mt-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"I've been bringing my children here for years. The pediatric team is wonderful - they're patient, knowledgeable, and really care about their patients."</p>
+                </div> 
+            </div>
+        </div>
+    </section>
+
+<script>
+    function animateCountUp(el, target, duration = 2000) {
+  let start = 0;
+  let startTime = null;
+
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const progress = timestamp - startTime;
+    const current = Math.min(Math.floor((progress / duration) * target), target);
+    el.textContent = target >= 1000 ? current.toLocaleString() : current;
+    if (progress < duration) {
+      window.requestAnimationFrame(step);
+    } else {
+      el.textContent = target >= 1000 ? target.toLocaleString() : target;
+    }
+  }
+
+  window.requestAnimationFrame(step);
+}
+
+ function onScroll() {
+  const countUps = document.querySelectorAll('.countup');
+  const triggerPoint = window.innerHeight;
+
+  countUps.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < triggerPoint && !el.classList.contains('animated')) {
+      const target = parseInt(el.getAttribute('data-target'));
+      animateCountUp(el, target);
+      el.classList.add('animated');
+    }
+  });
+}
+
+window.addEventListener('scroll', onScroll);
+window.addEventListener('load', onScroll);  
+
+</script>
+</body>
+</html>
+
+               
+ 
